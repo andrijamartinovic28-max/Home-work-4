@@ -14,12 +14,15 @@ function MyApp() {
     <>
       <Products tax={tax} />
       <button onClick={onClickBtn}>{name}</button>
+
+      <div>
+        <input
+          type="text"
+          onInput={(e) => setTax(e.target.value)}
+          placeholder="Type a new tax"
+        />
+      </div>
       <input type="text" onInput={(e) => setName(e.target.value)} />
-      <input
-        type="text"
-        onInput={(e) => setTax(e.target.value)}
-        placeholder="Type a new tax"
-      />
     </>
   );
 }

@@ -20,7 +20,13 @@ function Products(props) {
     let addProduct = { [newProductName]: parseInt(newProductPrice) };
     setProducts((currentProduct) => ({ ...currentProduct, ...addProduct }));
   }
-
+  function search(e) {
+    const searchTerm = e.currentTarget.value.toLowerCase();
+    const productNames = Object.keys(products);
+    for (let product in productNames) {
+      let productName = productNames[product].toLowerCase();
+    }
+  }
   return (
     <>
       <button onClick={() => setProducts({})}>Delete products</button>
@@ -29,6 +35,12 @@ function Products(props) {
           {phone}, price: ${price} with tax: ${calulateTax(price, props.tax)}
         </p>
       ))}
+      <div>
+        <input
+          placeholder="Unesite ime poroducta za pretragu"
+          onInput={search}
+        />
+      </div>
       <div>
         <input
           type="text"
