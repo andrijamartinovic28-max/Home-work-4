@@ -11,19 +11,17 @@ function MyApp() {
   let [tax, setTax] = useState(0);
 
   return (
-    <>
+    <div className="container">
       <Products tax={tax} />
-      <button onClick={onClickBtn}>{name}</button>
-
-      <div>
+      <div className="mt-5">
         <input
+          className="from-control"
           type="text"
           onInput={(e) => setTax(e.target.value)}
           placeholder="Type a new tax"
         />
       </div>
-      <input type="text" onInput={(e) => setName(e.target.value)} />
-    </>
+    </div>
   );
 }
 export default MyApp;

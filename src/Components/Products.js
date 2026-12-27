@@ -1,15 +1,17 @@
 import React from "react";
 import { useState } from "react";
+import "bootstrap/dist/css/bootstrap.min.css";
 
 function Products(props) {
   console.log(props);
   let [products, setProducts] = useState({
-    "Iphone 15pro": 700,
-    "Iphone 16pro": 900,
-    "Iphone 17pro": 1200,
+    Iphone15: 700,
+    Iphone16: 900,
+    Iphone17: 1200,
   });
   let [newProductName, setNewProductName] = useState("");
   let [newProductPrice, setNewProductPrice] = useState("");
+  let [infoMessage, setInfoMessage] = useState();
   function addNewProduct() {
     if (newProductName === "") {
       return;
@@ -23,38 +25,63 @@ function Products(props) {
   function search(e) {
     const searchTerm = e.currentTarget.value.toLowerCase();
     const productNames = Object.keys(products);
+
     for (let product in productNames) {
+      console.log(product);
+
       let productName = productNames[product].toLowerCase();
+
+      if (searchTerm === productName) {
+        setInfoMessage("Uspesno smo nasli proizvod");
+        break;
+      } else {
+        setInfoMessage("Nismo pronasli vas proizvod");
+      }
     }
   }
   return (
-    <>
+    <div className="">
       <button onClick={() => setProducts({})}>Delete products</button>
-      {Object.entries(products).map(([phone, price]) => (
-        <p key={phone}>
-          {phone}, price: ${price} with tax: ${calulateTax(price, props.tax)}
-        </p>
-      ))}
-      <div>
-        <input
-          placeholder="Unesite ime poroducta za pretragu"
-          onInput={search}
-        />
+      <div className="d-flex justify-content-center">
+        {Object.entries(products).map(([phone, price]) => (
+          <div className="m-2">
+            <h5>{phone}</h5>
+            <p>${calulateTax(price, props.tax)}</p>
+          </div>
+        ))}
       </div>
+
       <div>
-        <input
-          type="text"
-          placeholder="Unesite ime proizvoda"
-          onInput={(e) => setNewProductName(e.target.value)}
-        />
-        <input
-          type="number"
-          placeholder="Unesite cenu proizvoda"
-          onInput={(e) => setNewProductPrice(e.target.value)}
-        />
-        <button onClick={addNewProduct}>Add new product</button>
+        <div>
+          <p>{infoMessage}</p>
+          <input
+            placeholder="Unesite ime poroducta za pretragu"
+            onInput={search}
+          />
+        </div>
+        <h3>Dodavanje proizvoda</h3>
+        <div className="mt-2">
+          <input
+            className="form-control"
+            type="text"
+            placeholder="Unesite ime proizvoda"
+            onInput={(e) => setNewProductName(e.target.value)}
+          />
+        </div>
+        <div className="mt-2">
+          <input
+            className="form-control"
+            type="number"
+            placeholder="Unesite cenu proizvoda"
+            onInput={(e) => setNewProductPrice(e.target.value)}
+          />
+        </div>
+
+        <button onClick={addNewProduct} className="btn btn-primary mt-2">
+          Add new product
+        </button>
       </div>
-    </>
+    </div>
   );
 }
 function calulateTax(price, tax) {
